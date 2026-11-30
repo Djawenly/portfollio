@@ -80,9 +80,114 @@
         /* Smooth card transitions */
         .project-card {
             transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-decoration: none;
         }
         .project-card:hover {
             transform: translateY(-6px);
+        }
+
+        /* Theme-based Card Styling (Automatically styles your simple HTML cards!) */
+        .theme-arcade .project-card {
+            background-color: #120206;
+            border: 2px solid rgba(255, 0, 211, 0.5);
+        }
+        .theme-arcade .project-card:hover {
+            border-color: #f4bc22;
+            box-shadow: 0 0 20px rgba(255, 0, 211, 0.35);
+        }
+        .theme-arcade .project-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: #ffffff;
+        }
+
+        .theme-sports .project-card {
+            background-color: #160306;
+            border-left: 6px solid #e01f27;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            border-right: 1px solid rgba(255, 255, 255, 0.15);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .theme-sports .project-card:hover {
+            border-left-color: #f4bc22;
+            box-shadow: 0 10px 25px rgba(224, 31, 39, 0.35);
+        }
+        .theme-sports .project-card h3 {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+        }
+
+        .theme-food .project-card {
+            background-color: #1a0509;
+            border: 2px solid #f4bc22;
+            border-radius: 1.5rem;
+        }
+        .theme-food .project-card:hover {
+            border-color: #ff00d3;
+            box-shadow: 0 10px 25px rgba(244, 188, 34, 0.3);
+        }
+        .theme-food .project-card h3 {
+            font-family: 'Fredoka', sans-serif;
+            color: #f4bc22;
+        }
+
+        .theme-cyber .project-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 1.5rem;
+        }
+        .theme-cyber .project-card:hover {
+            border-color: #ff00d3;
+            box-shadow: 0 0 25px rgba(224, 31, 39, 0.35);
+        }
+        .theme-cyber .project-card h3 {
+            font-family: 'Inter', sans-serif;
+            color: #ffffff;
+        }
+
+        /* Automatic Category Badge & Launch Pill inside your simple cards */
+        .project-card::before {
+            content: attr(data-category);
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            background-color: rgba(224, 31, 39, 0.25);
+            color: #f4bc22;
+            border: 1px solid rgba(244, 188, 34, 0.4);
+            margin-bottom: 1rem;
+        }
+
+        .project-card::after {
+            content: "Open Project ↗";
+            display: block;
+            margin-top: 1.5rem;
+            padding: 0.65rem 1rem;
+            border-radius: 0.75rem;
+            background-color: #e01f27;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .project-card:hover::after {
+            background-color: #ff00d3;
+            color: #ffffff;
         }
 
         /* Neon Glow Utilities */
@@ -130,7 +235,7 @@
     </div>
 
     <!-- MAIN PORTFOLIO CONTAINER (Dynamically styled by JS) -->
-    <div id="portfolio-wrapper" class="flex-grow transition-all duration-300 bg-arcade-grid">
+    <div id="portfolio-wrapper" class="flex-grow transition-all duration-300 bg-arcade-grid theme-arcade">
         
         <!-- HERO HEADER -->
         <header id="hero-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 text-center">
@@ -180,7 +285,34 @@
 
             <!-- Cards Container -->
             <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                <!-- Cards are injected dynamically by JavaScript -->
+                
+                <!-- =====================================================================
+                     SUPER EASY PROJECT CARDS!
+                     To add a new project later, just copy & paste any card block below!
+                     Change data-category to: "Simulations", "Sites", "Games", or "Other"
+                ====================================================================== -->
+
+                <!-- Project 1: Simulation 1 -->
+                <a class="project-card" data-category="Simulations" href="https://djawenly.github.io/portfollio/sim1.html" target="_blank" rel="noopener noreferrer">
+                    <img src="https://placehold.co/600x320/1a0408/f4bc22?text=Long+Beak+Bird+Sim" alt="Simulation 1 Preview" class="w-full h-40 object-cover rounded-xl mb-4 border border-white/10">
+                    <h3 class="text-2xl font-extrabold mb-2">Simulation 01</h3>
+                    <p class="text-gray-300 text-sm">A bird with long beak</p>
+                </a>
+
+                <!-- Project 2: Simulation 2 -->
+                <a class="project-card" data-category="Simulations" href="https://djawenly.github.io/portfollio/sim2.html" target="_blank" rel="noopener noreferrer">
+                    <img src="https://placehold.co/600x320/1a0408/ff00d3?text=Book+Reader+Sim" alt="Simulation 2 Preview" class="w-full h-40 object-cover rounded-xl mb-4 border border-white/10">
+                    <h3 class="text-2xl font-extrabold mb-2">Simulation 02</h3>
+                    <p class="text-gray-300 text-sm">An easy way to read a book in class</p>
+                </a>
+
+                <!-- Project 3: Game 1 -->
+                <a class="project-card" data-category="Games" href="https://djawenly.github.io/portfollio/game1.html" target="_blank" rel="noopener noreferrer">
+                    <img src="https://placehold.co/600x320/1a0408/e01f27?text=Mimic+Moves+Game" alt="Game 1 Preview" class="w-full h-40 object-cover rounded-xl mb-4 border border-white/10">
+                    <h3 class="text-2xl font-extrabold mb-2">Game 01</h3>
+                    <p class="text-gray-300 text-sm">You have to mimic your opponent moves to win</p>
+                </a>
+
             </div>
         </main>
 
@@ -210,33 +342,119 @@
     </div>
 
     <script>
-        /**
-         * PORTFOLIO DATA
-         * Your real first simulation (root-sim1) is placed right at the top!
-         * Placeholder slots are included for Sites, Games, and Other so you can see how the sorting works.
-         */
-        const projectsData = [
-            {
-                id: 'sim-1',
-                title: 'Simulation 01',
-                category: 'Simulations',
-                url: 'root-sim1.html',
-                isReal: true,
-                description: 'My very first interactive computer science simulation. Click Launch to open and run it in a new tab.',
-                tags: ['Simulation', 'Interactive', 'v1.0'],
-                icon: 'fa-atom',
-                accentColor: 'brandMagenta'
-            },
-            {
-// ... existing code ... -->
-                // Action button (Real link for root-sim1.html opening in a new tab, info modal for empty slots)
-                const actionButton = project.isReal
-                    ? `<a href="${project.url}" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl text-center text-sm flex items-center justify-center gap-2 transition-all ${cfg.btnPrimary}">
-                        <span>Launch Project</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                       </a>`
-                    : `<button onclick="showSlotInfo('${project.title}')" class="w-full py-3 px-4 rounded-xl text-center text-sm flex items-center justify-center gap-2 transition-all bg-white/10 text-gray-300 hover:bg-white/20 font-semibold cursor-pointer">
-                        <span>Ready for Future Project</span> <i class="fa-solid fa-plus"></i>
-                       </button>`;
+        let currentTheme = 'arcade';
+        let currentCategory = 'All';
 
-                const liveIndicator = project.isReal
-// ... existing code ... -->
+        // Theme configurations for Header & Wrapper
+        const themeConfigs = {
+            arcade: {
+                wrapperBg: 'bg-arcade-grid theme-arcade',
+                titleClass: 'font-arcade text-transparent bg-clip-text bg-gradient-to-r from-brandRed via-brandGold to-brandMagenta',
+                badgeHtml: '<i class="fa-solid fa-gamepad"></i> <span>Player 1 Ready • CS Projects</span>',
+                badgeClass: 'bg-brandMagenta/20 border-brandMagenta text-brandGold'
+            },
+            sports: {
+                wrapperBg: 'bg-sports-stripes theme-sports',
+                titleClass: 'font-sports tracking-wider text-white drop-shadow-[0_4px_0_#e01f27]',
+                badgeHtml: '<i class="fa-solid fa-trophy"></i> <span>Championship Roster • Season 1</span>',
+                badgeClass: 'bg-brandRed border-brandGold text-white'
+            },
+            food: {
+                wrapperBg: 'bg-diner-dots theme-food',
+                titleClass: 'font-food text-brandGold drop-shadow-[0_4px_0_#e01f27]',
+                badgeHtml: '<i class="fa-solid fa-burger"></i> <span>Fresh Code • Served Hot Daily</span>',
+                badgeClass: 'bg-brandGold text-brandBlack border-brandRed'
+            },
+            cyber: {
+                wrapperBg: 'bg-brandBlack theme-cyber',
+                titleClass: 'font-sans font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-brandGold to-brandMagenta',
+                badgeHtml: '<i class="fa-solid fa-bolt"></i> <span>Next-Gen Developer Hub</span>',
+                badgeClass: 'bg-white/10 border-white/20 text-brandMagenta'
+            }
+        };
+
+        // Switch between the 4 portfolio themes
+        function setTheme(themeName) {
+            currentTheme = themeName;
+            const cfg = themeConfigs[themeName];
+
+            // Update Top Switcher Buttons
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                if (btn.dataset.theme === themeName) {
+                    btn.className = 'theme-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all border border-brandMagenta bg-brandMagenta text-brandBlack shadow-lg cursor-pointer';
+                } else {
+                    btn.className = 'theme-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all border border-white/20 bg-white/5 text-white hover:border-brandGold cursor-pointer';
+                }
+            });
+
+            // Update Wrapper & Header Styles
+            const wrapper = document.getElementById('portfolio-wrapper');
+            wrapper.className = `flex-grow transition-all duration-300 ${cfg.wrapperBg}`;
+
+            const title = document.getElementById('main-title');
+            title.className = `text-4xl sm:text-6xl md:text-7xl font-black uppercase mb-4 transition-all ${cfg.titleClass}`;
+
+            const badge = document.getElementById('hero-badge');
+            badge.className = `inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs font-bold uppercase tracking-widest mb-4 transition-all ${cfg.badgeClass}`;
+            badge.innerHTML = cfg.badgeHtml;
+        }
+
+        // Filter your simple HTML cards by category
+        function filterProjects(category) {
+            currentCategory = category;
+
+            // Update Filter Buttons
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-btn px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all cursor-pointer bg-brandRed text-white glow-red scale-105';
+                } else {
+                    btn.className = 'cat-btn px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all cursor-pointer bg-white/10 text-gray-200 hover:bg-white/20';
+                }
+            });
+
+            // Show/Hide HTML Cards based on data-category
+            const cards = document.querySelectorAll('#projects-grid .project-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (category === 'All' || cardCat === category) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Update Status Bar Text & Count
+            document.getElementById('active-category-label').textContent = `Showing: ${category} Projects`;
+            document.getElementById('project-count').textContent = `${visibleCount} ${visibleCount === 1 ? 'Item' : 'Items'}`;
+        }
+
+        // Modal Controls
+        function openExportModal() {
+            const modal = document.getElementById('custom-modal');
+            const names = {
+                arcade: '1. Neon Arcade',
+                sports: '2. Pro Sports Arena',
+                food: '3. Midnight Food Truck',
+                cyber: '4. Ultra Bento Hub'
+            };
+            document.getElementById('modal-title').textContent = `You picked: ${names[currentTheme]}!`;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Initialize count on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            filterProjects('All');
+        });
+    </script>
+</body>
+</html>
