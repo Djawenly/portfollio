@@ -1,573 +1,619 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="https://tbaria.com/projects/persist.js"></script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Writing family</title>
   <style>
-    /* Reset basic spacing so the page looks clean */
+    :root {
+      /* Requested Colors + Favorite Colors */
+      --black: #0a0102;
+      --white: #ffffff;
+      --grey-light: #e6e8eb;
+      --grey-mid: #8e949e;
+      --grey-dark: #25282e;
+      --red: #e01f27;
+      --green: #1ea857;
+      --blue: #1d6fe8;
+      --gold: #f4bc22;
+      --magenta: #ff00d3;
+
+      --typewriter: "Courier New", Courier, "Lucida Console", monospace;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    /* Main page styling with a "style board" look */
     body {
-      font-family: 'Courier New', Courier, monospace; /* Typewriter writing style */
-      background-color: #d2b48c; /* Warm cork/pin board base color */
-      /* Subtle pin-board dot pattern using pure CSS (no outside images needed) */
-      background-image: radial-gradient(#a68966 1.5px, transparent 1.5px);
-      background-size: 20px 20px;
-      color: #111111;
+      font-family: var(--typewriter);
+      background-color: var(--black);
+      /* Style-board dot grid background */
+      background-image:
+        radial-gradient(var(--grey-dark) 1.5px, transparent 1.5px),
+        radial-gradient(#171a20 1.5px, var(--black) 1.5px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      color: var(--white);
       min-height: 100vh;
-      padding: 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      padding: 24px 16px 48px;
     }
 
-    /* Top header box for the title and welcome message */
+    /* Header Style Board Banner */
     header {
-      background-color: #ffffff;
-      border: 3px solid #111111;
-      border-radius: 12px;
-      padding: 20px 30px;
-      text-align: center;
-      max-width: 600px;
       width: 100%;
+      max-width: 1020px;
+      background-color: var(--white);
+      color: var(--black);
+      border: 4px solid var(--black);
+      box-shadow: 8px 8px 0px var(--red);
+      padding: 22px 20px;
       margin-bottom: 24px;
-      box-shadow: 6px 6px 0px #111111;
+      position: relative;
+      text-align: center;
     }
 
-    header h1 {
-      font-size: 2rem;
-      margin-bottom: 8px;
-      letter-spacing: 1px;
-    }
-
-    header p {
-      font-size: 1.1rem;
-      color: #444444;
-    }
-
-    /* Input area where students type their note and pick a color */
-    .input-box {
-      background-color: #f4f4f4;
-      border: 3px solid #111111;
-      border-radius: 12px;
-      padding: 20px;
-      max-width: 600px;
-      width: 100%;
-      margin-bottom: 30px;
-      box-shadow: 6px 6px 0px #111111;
+    /* Style board top color swatches bar */
+    .style-bar {
       display: flex;
-      flex-direction: column;
-      gap: 15px;
-    }
-
-    /* Text box for typing the note */
-    textarea {
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 1rem;
-      padding: 12px;
-      border: 2px solid #111111;
-      border-radius: 8px;
-      resize: vertical;
-      min-height: 80px;
+      height: 12px;
       width: 100%;
+      margin-bottom: 16px;
+      border: 2px solid var(--black);
     }
 
-    textarea:focus {
-      outline: none;
-      border-color: #000000;
-      background-color: #fffef0;
-    }
+    .style-bar span:nth-child(1) { flex: 1; background: var(--black); }
+    .style-bar span:nth-child(2) { flex: 1; background: var(--red); }
+    .style-bar span:nth-child(3) { flex: 1; background: var(--green); }
+    .style-bar span:nth-child(4) { flex: 1; background: var(--blue); }
+    .style-bar span:nth-child(5) { flex: 1; background: var(--grey-mid); }
+    .style-bar span:nth-child(6) { flex: 1; background: var(--gold); }
+    .style-bar span:nth-child(7) { flex: 1; background: var(--magenta); }
 
-    /* Row for color buttons and the Add button */
-    .controls {
+    .student-pills {
       display: flex;
+      justify-content: center;
       flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      font-weight: bold;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border: 2px solid var(--black);
+      background-color: var(--grey-light);
+      color: var(--black);
+    }
+
+    .pill.game { border-bottom: 4px solid var(--blue); }
+    .pill.sport { border-bottom: 4px solid var(--green); }
+    .pill.food { border-bottom: 4px solid var(--red); }
+    .pill.study { border-bottom: 4px solid var(--gold); }
+
+    h1 {
+      font-size: 2.4rem;
+      letter-spacing: 1px;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+
+    .welcome-message {
+      display: inline-block;
+      background-color: var(--black);
+      color: var(--white);
+      border: 2px solid var(--red);
+      box-shadow: 4px 4px 0px var(--gold);
+      padding: 6px 18px;
+      font-size: 1.15rem;
+      font-weight: bold;
+    }
+
+    /* Card linking to data.html (same level) */
+    .data-link-card {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
+      background-color: var(--gold);
+      color: var(--black);
+      text-decoration: none;
+      border: 4px solid var(--black);
+      box-shadow: 7px 7px 0px var(--magenta);
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
-    .color-picker {
+    .data-link-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 9px 9px 0px var(--red);
+    }
+
+    .data-link-card:active {
+      transform: translate(2px, 2px);
+      box-shadow: 4px 4px 0px var(--black);
+    }
+
+    .data-card-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .data-card-title {
+      font-size: 1.15rem;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .data-card-sub {
+      font-size: 0.85rem;
+    }
+
+    .data-card-btn {
+      flex-shrink: 0;
+      background-color: var(--black);
+      color: var(--white);
+      border: 2px solid var(--black);
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    /* Note Composer */
+    .composer {
+      width: 100%;
+      max-width: 720px;
+      background-color: var(--grey-light);
+      color: var(--black);
+      border: 4px solid var(--white);
+      box-shadow: 7px 7px 0px var(--blue);
+      padding: 20px;
+      margin-bottom: 32px;
+    }
+
+    .composer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      font-size: 0.92rem;
+    }
+
+    .swatch-group {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .color-picker span {
-      font-weight: bold;
-      font-size: 0.9rem;
-    }
-
-    /* Buttons to pick note color */
-    .color-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 2px solid #111111;
+    .swatch-btn {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--black);
       cursor: pointer;
-      transition: transform 0.15s ease;
+      transition: transform 0.12s ease;
     }
 
-    .color-btn:hover {
-      transform: scale(1.1);
-    }
-
-    /* Highlight the currently selected color button */
-    .color-btn.selected {
-      outline: 3px solid #111111;
+    .swatch-btn:hover,
+    .swatch-btn.active {
+      transform: scale(1.2);
+      outline: 2px solid var(--magenta);
       outline-offset: 2px;
-      transform: scale(1.15);
     }
 
-    .btn-yellow { background-color: #fff176; }
-    .btn-white  { background-color: #ffffff; }
-    .btn-grey   { background-color: #bdbdbd; }
-    .btn-black  { background-color: #212121; }
-
-    /* The Add button */
-    .add-btn {
-      font-family: 'Courier New', Courier, monospace;
-      font-weight: bold;
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      font-family: var(--typewriter);
       font-size: 1rem;
-      background-color: #111111;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 24px;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.1s ease;
+      line-height: 1.45;
+      padding: 12px;
+      background-color: var(--white);
+      color: var(--black);
+      border: 3px solid var(--black);
+      resize: vertical;
+      outline: none;
+      margin-bottom: 12px;
     }
 
-    .add-btn:hover {
-      background-color: #333333;
+    textarea:focus {
+      box-shadow: 4px 4px 0px var(--green);
     }
 
-    .add-btn:active {
-      transform: scale(0.97);
+    .composer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    /* Simple message box if the student clicks Add with no text */
-    .error-msg {
-      color: #b71c1c;
+    .category-select {
+      font-family: var(--typewriter);
       font-size: 0.9rem;
       font-weight: bold;
-      display: none;
-    }
-
-    /* The Style Board area where notes appear in a line */
-    .board-container {
-      width: 100%;
-      max-width: 1100px;
-      border: 4px dashed #5d4037;
-      border-radius: 16px;
-      padding: 25px;
-      min-height: 300px;
-      background-color: rgba(255, 255, 255, 0.15);
-    }
-
-    /* Flex row so notes line up nicely side-by-side and wrap cleanly */
-    .notes-line {
-      display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 20px;
-      align-items: flex-start;
-    }
-
-    /* Individual Sticky Note styling */
-    .sticky-note {
-      width: 220px;
-      min-height: 200px;
-      padding: 28px 16px 16px 16px;
-      border-radius: 4px;
-      box-shadow: 4px 6px 10px rgba(0, 0, 0, 0.25);
-      position: relative;
-      word-wrap: break-word;
-      white-space: pre-wrap;
-      font-size: 1rem;
-      line-height: 1.4;
-      border: 1px solid rgba(0, 0, 0, 0.2);
-      transition: transform 0.2s ease;
-    }
-
-    .sticky-note:hover {
-      transform: scale(1.03);
-    }
-
-    /* Little red push-pin look at the top of each note */
-    .sticky-note::before {
-      content: '';
-      width: 14px;
-      height: 14px;
-      background-color: #d32f2f;
-      border: 2px solid #111111;
-      border-radius: 50%;
-      position: absolute;
-      top: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    /* Erase button in the top-right corner of each sticky note */
-    .erase-btn {
-      position: absolute;
-      top: 6px;
-      right: 8px;
-      background: transparent;
-      border: none;
-      font-family: 'Courier New', Courier, monospace;
-      font-weight: bold;
-      font-size: 1rem;
+      padding: 8px 10px;
+      border: 3px solid var(--black);
+      background-color: var(--white);
+      color: var(--black);
       cursor: pointer;
-      color: inherit;
-      opacity: 0.6;
-      padding: 2px 6px;
-      border-radius: 4px;
     }
 
-    .erase-btn:hover {
-      opacity: 1;
-      background-color: rgba(128, 128, 128, 0.2);
+    #add-btn {
+      font-family: var(--typewriter);
+      font-size: 1.05rem;
+      font-weight: bold;
+      background-color: var(--red);
+      color: var(--white);
+      border: 3px solid var(--black);
+      box-shadow: 4px 4px 0px var(--black);
+      padding: 9px 28px;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
 
-    /* Note color themes */
-    .note-yellow {
-      background-color: #fff176;
-      color: #111111;
+    #add-btn:hover {
+      background-color: var(--green);
+      color: var(--white);
     }
 
-    .note-white {
-      background-color: #ffffff;
-      color: #111111;
+    #add-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--black);
     }
 
-    .note-grey {
-      background-color: #bdbdbd;
-      color: #111111;
-    }
-
-    .note-black {
-      background-color: #212121;
-      color: #ffffff; /* White typewriter text so it is easy to read on black */
-    }
-
-    /* Simple Login / Sign Up Box */
-    .auth-box {
-      background-color: #f4f4f4;
-      border: 3px solid #111111;
-      border-radius: 12px;
-      padding: 16px 20px;
-      max-width: 600px;
+    /* Style Board Line Container */
+    .board-meta {
       width: 100%;
-      margin-bottom: 24px;
-      box-shadow: 6px 6px 0px #111111;
+      max-width: 1140px;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+      color: var(--grey-light);
     }
 
-    .auth-row {
+    .style-board-rail {
+      width: 100%;
+      max-width: 1140px;
+      min-height: 270px;
+      background-color: var(--grey-dark);
+      border: 3px dashed var(--grey-mid);
+      padding: 24px 18px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
       align-items: center;
     }
 
-    .auth-box input {
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 0.95rem;
-      padding: 8px 10px;
-      border: 2px solid #111111;
-      border-radius: 8px;
-      flex: 1;
-      min-width: 130px;
+    /* Horizontal line of sticky style-board notes */
+    .notes-line {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 20px;
+      width: 100%;
+      overflow-x: auto;
+      padding: 10px 4px 16px;
+      align-items: stretch;
     }
 
-    .auth-btn {
-      font-family: 'Courier New', Courier, monospace;
+    .notes-line::-webkit-scrollbar {
+      height: 10px;
+    }
+
+    .notes-line::-webkit-scrollbar-track {
+      background: var(--black);
+    }
+
+    .notes-line::-webkit-scrollbar-thumb {
+      background: var(--grey-mid);
+      border: 2px solid var(--black);
+    }
+
+    .empty-msg {
+      width: 100%;
+      text-align: center;
+      color: var(--grey-light);
+      font-size: 1rem;
+      padding: 36px 12px;
+    }
+
+    /* Individual Style Board Sticky Note */
+    .style-note {
+      flex: 0 0 235px;
+      min-height: 225px;
+      background-color: var(--white);
+      color: var(--black);
+      border: 3px solid var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      animation: slideIn 0.2s ease-out;
+    }
+
+    /* Top pin/tape & color header like a style board swatch */
+    .note-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      border-bottom: 3px solid var(--black);
+      font-size: 0.78rem;
       font-weight: bold;
-      font-size: 0.95rem;
-      background-color: #111111;
-      color: #ffffff;
+    }
+
+    .note-body {
+      padding: 14px 12px;
+      font-family: var(--typewriter);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      flex-grow: 1;
+    }
+
+    .note-footer {
+      border-top: 2px dashed var(--grey-mid);
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      opacity: 0.85;
+    }
+
+    .remove-note {
+      background: var(--black);
+      color: var(--white);
       border: none;
-      border-radius: 8px;
-      padding: 9px 16px;
+      font-family: var(--typewriter);
+      font-weight: bold;
+      font-size: 0.85rem;
+      width: 20px;
+      height: 20px;
+      line-height: 20px;
+      text-align: center;
       cursor: pointer;
     }
 
-    .auth-btn.secondary {
-      background-color: #ffffff;
-      color: #111111;
-      border: 2px solid #111111;
+    .remove-note:hover {
+      background: var(--red);
     }
 
-    .auth-msg {
-      font-size: 0.9rem;
-      font-weight: bold;
-      color: #b71c1c;
-    }
-
-    .auth-msg.success {
-      color: #1b5e20;
-    }
-
-    .hidden {
-      display: none;
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- App Header -->
   <header>
+    <div class="style-bar" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="student-pills">
+      <span class="pill study">STUDENTS</span>
+      <span class="pill game">GAMES</span>
+      <span class="pill sport">SPORT</span>
+      <span class="pill food">FOOD</span>
+    </div>
     <h1>Writing family</h1>
-    <p>come write with us</p>
+    <p class="welcome-message">come write with us</p>
   </header>
 
-  <!-- Sign Up / Log In / Log Out Box -->
-  <section class="auth-box">
-    <div id="authForm" class="auth-row">
-      <input type="text" id="usernameInput" placeholder="Username">
-      <input type="password" id="pinInput" placeholder="4-digit PIN" maxlength="4">
-      <button type="button" id="signUpBtn" class="auth-btn">Sign Up</button>
-      <button type="button" id="logInBtn" class="auth-btn secondary">Log In</button>
+  <a href="data.html" class="data-link-card" aria-label="Open data.html">
+    <div class="data-card-text">
+      <span class="data-card-title">📊 DATA PAGE</span>
+      <span class="data-card-sub">Open data.html</span>
     </div>
+    <span class="data-card-btn">OPEN -&gt;</span>
+  </a>
 
-    <div id="loggedInBar" class="auth-row hidden" style="justify-content: space-between;">
-      <span id="welcomeUser" style="font-weight: bold;"></span>
-      <button type="button" id="logOutBtn" class="auth-btn secondary">Log Out</button>
-    </div>
-
-    <div id="authMsg" class="auth-msg"></div>
-  </section>
-
-  <!-- Note Input Box -->
-  <section class="input-box">
-    <textarea id="noteInput" placeholder="Type your student note here..."></textarea>
-    <div id="errorMsg" class="error-msg">Please type a note before clicking Add!</div>
-
-    <div class="controls">
-      <!-- Color Choice Buttons -->
-      <div class="color-picker">
+  <section class="composer" aria-label="Create a sticky note">
+    <div class="composer-top">
+      <span>STYLE BOARD NOTE</span>
+      <div class="swatch-group" aria-label="Pick note color">
         <span>Color:</span>
-        <button type="button" class="color-btn btn-yellow selected" data-color="note-yellow" title="Yellow"></button>
-        <button type="button" class="color-btn btn-white" data-color="note-white" title="White"></button>
-        <button type="button" class="color-btn btn-grey" data-color="note-grey" title="Grey"></button>
-        <button type="button" class="color-btn btn-black" data-color="note-black" title="Black"></button>
+        <button type="button" class="swatch-btn active" data-theme="white" style="background:#ffffff;" title="White"></button>
+        <button type="button" class="swatch-btn" data-theme="green" style="background:#1ea857;" title="Green"></button>
+        <button type="button" class="swatch-btn" data-theme="blue" style="background:#1d6fe8;" title="Blue"></button>
+        <button type="button" class="swatch-btn" data-theme="red" style="background:#e01f27;" title="Red"></button>
+        <button type="button" class="swatch-btn" data-theme="grey" style="background:#8e949e;" title="Grey"></button>
+        <button type="button" class="swatch-btn" data-theme="black" style="background:#0a0102;" title="Black"></button>
       </div>
+    </div>
 
-      <!-- Add Button -->
-      <button type="button" id="addBtn" class="add-btn">Add</button>
+    <textarea id="note-text" placeholder="Type your note here..."></textarea>
+
+    <div class="composer-actions">
+      <select id="note-tag" class="category-select" aria-label="Choose student tag">
+        <option value="STUDY // 📝">TAG: STUDY</option>
+        <option value="GAMES // 🎮">TAG: GAMES</option>
+        <option value="SPORT // 🏆">TAG: SPORT</option>
+        <option value="FOOD // 🍕">TAG: FOOD</option>
+      </select>
+
+      <button type="button" id="add-btn">Add</button>
     </div>
   </section>
 
-  <!-- Style Board where notes appear in a line -->
-  <main class="board-container">
-    <div id="notesLine" class="notes-line"></div>
-  </main>
+  <div class="board-meta">
+    <span>STICKY STYLE BOARD LINE</span>
+    <span id="count-label">0 NOTES</span>
+  </div>
+
+  <section class="style-board-rail" aria-label="Notes line">
+    <div class="notes-line" id="notes-line">
+      <div class="empty-msg" id="empty-msg">No notes yet. Type a note above and click Add!</div>
+    </div>
+  </section>
 
   <script>
-    // Keep track of which note color is currently picked (starts with yellow)
-    let selectedColor = 'note-yellow';
+    (function () {
+      const noteText = document.getElementById("note-text");
+      const noteTag = document.getElementById("note-tag");
+      const addBtn = document.getElementById("add-btn");
+      const notesLine = document.getElementById("notes-line");
+      const emptyMsg = document.getElementById("empty-msg");
+      const countLabel = document.getElementById("count-label");
+      const swatchBtns = document.querySelectorAll(".swatch-btn");
 
-    // Track the logged-in user and their notes list
-    let currentUser = null;
-    let userNotes = [];
-
-    // Grab the HTML elements we need to work with
-    const noteInput = document.getElementById('noteInput');
-    const addBtn = document.getElementById('addBtn');
-    const notesLine = document.getElementById('notesLine');
-    const errorMsg = document.getElementById('errorMsg');
-    const colorButtons = document.querySelectorAll('.color-btn');
-
-    // Grab the login/signup elements
-    const usernameInput = document.getElementById('usernameInput');
-    const pinInput = document.getElementById('pinInput');
-    const signUpBtn = document.getElementById('signUpBtn');
-    const logInBtn = document.getElementById('logInBtn');
-    const logOutBtn = document.getElementById('logOutBtn');
-    const authForm = document.getElementById('authForm');
-    const loggedInBar = document.getElementById('loggedInBar');
-    const welcomeUser = document.getElementById('welcomeUser');
-    const authMsg = document.getElementById('authMsg');
-
-    // Helper: show a small message in the auth box
-    function showAuthMsg(text, isSuccess) {
-      authMsg.textContent = text;
-      if (isSuccess) {
-        authMsg.classList.add('success');
-      } else {
-        authMsg.classList.remove('success');
-      }
-    }
-
-    // Helper: save the current user's notes under their own localStorage key
-    function saveCurrentUserNotes() {
-      if (!currentUser) return;
-      const key = 'writing_family_notes_' + currentUser;
-      localStorage.setItem(key, JSON.stringify(userNotes));
-    }
-
-    // Helper: draw one sticky note on the board
-    function createNoteElement(noteObj, index) {
-      const noteDiv = document.createElement('div');
-      noteDiv.classList.add('sticky-note', noteObj.color);
-
-      const textSpan = document.createElement('span');
-      textSpan.textContent = noteObj.text;
-      noteDiv.appendChild(textSpan);
-
-      const eraseBtn = document.createElement('button');
-      eraseBtn.type = 'button';
-      eraseBtn.classList.add('erase-btn');
-      eraseBtn.textContent = 'X';
-      eraseBtn.title = 'Erase note';
-
-      eraseBtn.addEventListener('click', function() {
-        userNotes.splice(index, 1);
-        saveCurrentUserNotes();
-        renderNotes();
-      });
-
-      noteDiv.appendChild(eraseBtn);
-      notesLine.appendChild(noteDiv);
-    }
-
-    // Helper: clear and redraw all notes for the logged-in user
-    function renderNotes() {
-      notesLine.innerHTML = '';
-      userNotes.forEach(function(noteObj, index) {
-        createNoteElement(noteObj, index);
-      });
-    }
-
-    // Helper: switch the UI to logged-in mode
-    function enterAccount(username) {
-      currentUser = username;
-      const key = 'writing_family_notes_' + username;
-      const saved = localStorage.getItem(key);
-      userNotes = saved ? JSON.parse(saved) : [];
-
-      authForm.classList.add('hidden');
-      loggedInBar.classList.remove('hidden');
-      welcomeUser.textContent = 'Logged in as: ' + username;
-      renderNotes();
-    }
-
-    // Sign Up button: save a new username + 4-digit PIN
-    signUpBtn.addEventListener('click', function() {
-      const username = usernameInput.value.trim();
-      const pin = pinInput.value.trim();
-
-      if (username === '' || pin.length !== 4) {
-        showAuthMsg('Enter a username and a 4-digit PIN.', false);
-        return;
-      }
-
-      const accountKey = 'writing_family_user_' + username;
-      if (localStorage.getItem(accountKey) !== null) {
-        showAuthMsg('That username is already taken. Try Log In!', false);
-        return;
-      }
-
-      localStorage.setItem(accountKey, pin);
-      showAuthMsg('Account created! You are logged in.', true);
-      enterAccount(username);
-    });
-
-    // Log In button: check username and 4-digit PIN
-    logInBtn.addEventListener('click', function() {
-      const username = usernameInput.value.trim();
-      const pin = pinInput.value.trim();
-
-      if (username === '' || pin.length !== 4) {
-        showAuthMsg('Enter your username and 4-digit PIN.', false);
-        return;
-      }
-
-      const accountKey = 'writing_family_user_' + username;
-      const savedPin = localStorage.getItem(accountKey);
-
-      if (savedPin === null) {
-        showAuthMsg('Username not found. Click Sign Up first!', false);
-        return;
-      }
-
-      if (savedPin !== pin) {
-        showAuthMsg('Wrong PIN. Please try again.', false);
-        return;
-      }
-
-      showAuthMsg('Welcome back, ' + username + '!', true);
-      enterAccount(username);
-    });
-
-    // Log Out button: clear the board view and show login form again
-    logOutBtn.addEventListener('click', function() {
-      currentUser = null;
-      userNotes = [];
-      notesLine.innerHTML = '';
-      usernameInput.value = '';
-      pinInput.value = '';
-      authForm.classList.remove('hidden');
-      loggedInBar.classList.add('hidden');
-      showAuthMsg('You logged out.', true);
-    });
-
-    // Let students click a color button to pick their sticky note color
-    colorButtons.forEach(function(button) {
-      button.addEventListener('click', function() {
-        // Remove the 'selected' ring from all buttons
-        colorButtons.forEach(function(btn) {
-          btn.classList.remove('selected');
-        });
-        // Add the 'selected' ring to the clicked button
-        button.classList.add('selected');
-        // Save the chosen color class
-        selectedColor = button.getAttribute('data-color');
-      });
-    });
-
-    // Function to create and add a new sticky note to the board
-    function addNote() {
-      const text = noteInput.value.trim();
-
-      // Check if the text box is empty
-      if (text === '') {
-        errorMsg.style.display = 'block';
-        return;
-      }
-
-      // Hide error message if there is text
-      errorMsg.style.display = 'none';
-
-      // Save the note object into our list
-      const newNote = {
-        text: text,
-        color: selectedColor
+      const themes = {
+        white: {
+          bg: "#ffffff",
+          fg: "#0a0102",
+          headerBg: "#e6e8eb",
+          headerFg: "#0a0102",
+          shadow: "#e01f27",
+          hex: "#FFFFFF"
+        },
+        green: {
+          bg: "#1ea857",
+          fg: "#ffffff",
+          headerBg: "#0a0102",
+          headerFg: "#ffffff",
+          shadow: "#f4bc22",
+          hex: "#1EA857"
+        },
+        blue: {
+          bg: "#1d6fe8",
+          fg: "#ffffff",
+          headerBg: "#ffffff",
+          headerFg: "#0a0102",
+          shadow: "#ff00d3",
+          hex: "#1D6FE8"
+        },
+        red: {
+          bg: "#e01f27",
+          fg: "#ffffff",
+          headerBg: "#0a0102",
+          headerFg: "#ffffff",
+          shadow: "#f4bc22",
+          hex: "#E01F27"
+        },
+        grey: {
+          bg: "#8e949e",
+          fg: "#0a0102",
+          headerBg: "#ffffff",
+          headerFg: "#0a0102",
+          shadow: "#1d6fe8",
+          hex: "#8E949E"
+        },
+        black: {
+          bg: "#0a0102",
+          fg: "#ffffff",
+          headerBg: "#e01f27",
+          headerFg: "#ffffff",
+          shadow: "#1ea857",
+          hex: "#0A0102"
+        }
       };
-      userNotes.push(newNote);
-      saveCurrentUserNotes();
 
-      // Redraw the notes board
-      renderNotes();
+      let currentTheme = "white";
+      let totalAdded = 0;
 
-      // Clear the typing box so the student can write another note
-      noteInput.value = '';
-      noteInput.focus();
-    }
+      swatchBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          swatchBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentTheme = btn.getAttribute("data-theme");
+        });
+      });
 
-    // Run addNote when the student clicks the Add button
-    addBtn.addEventListener('click', addNote);
+      function updateBoardState() {
+        const count = notesLine.querySelectorAll(".style-note").length;
+        countLabel.textContent = count === 1 ? "1 NOTE" : count + " NOTES";
+        emptyMsg.style.display = count === 0 ? "block" : "none";
+      }
+
+      function createNote() {
+        const rawText = noteText.value;
+        if (!rawText.trim()) {
+          noteText.focus();
+          return;
+        }
+
+        totalAdded += 1;
+        const theme = themes[currentTheme];
+
+        const card = document.createElement("article");
+        card.className = "style-note";
+        card.style.backgroundColor = theme.bg;
+        card.style.color = theme.fg;
+        card.style.boxShadow = "6px 6px 0px " + theme.shadow;
+
+        const header = document.createElement("div");
+        header.className = "note-header";
+        header.style.backgroundColor = theme.headerBg;
+        header.style.color = theme.headerFg;
+
+        const tagLabel = document.createElement("span");
+        tagLabel.textContent = noteTag.value;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "remove-note";
+        delBtn.textContent = "×";
+        delBtn.title = "Remove";
+        delBtn.addEventListener("click", () => {
+          card.remove();
+          updateBoardState();
+        });
+
+        header.appendChild(tagLabel);
+        header.appendChild(delBtn);
+
+        const body = document.createElement("div");
+        body.className = "note-body";
+        // Preserves exact user input without changing anything written
+        body.textContent = rawText;
+
+        const footer = document.createElement("div");
+        footer.className = "note-footer";
+
+        const numSpan = document.createElement("span");
+        numSpan.textContent = "PIN #" + String(totalAdded).padStart(2, "0");
+
+        const hexSpan = document.createElement("span");
+        hexSpan.textContent = theme.hex;
+
+        footer.appendChild(numSpan);
+        footer.appendChild(hexSpan);
+
+        card.appendChild(header);
+        card.appendChild(body);
+        card.appendChild(footer);
+
+        notesLine.appendChild(card);
+        notesLine.scrollLeft = notesLine.scrollWidth;
+
+        noteText.value = "";
+        noteText.focus();
+        updateBoardState();
+      }
+
+      addBtn.addEventListener("click", createNote);
+    })();
   </script>
-
 </body>
 </html>
