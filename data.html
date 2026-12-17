@@ -1,1 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://tbaria.com/projects/persist.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Writing family</title>
+  <style>
+    /* Reset basic spacing so the page looks clean */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
+    /* Main page styling with a "style board" look */
+    body {
+      font-family: 'Courier New', Courier, monospace; /* Typewriter writing style */
+      background-color: #d2b48c; /* Warm cork/pin board base color */
+      /* Subtle pin-board dot pattern using pure CSS (no outside images needed) */
+      background-image: radial-gradient(#a68966 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+      color: #111111;
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Top header box for the title and welcome message */
+    header {
+      background-color: #ffffff;
+      border: 3px solid #111111;
+      border-radius: 12px;
+      padding: 20px 30px;
+      text-align: center;
+      max-width: 600px;
+      width: 100%;
+      margin-bottom: 24px;
+      box-shadow: 6px 6px 0px #111111;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #444444;
+    }
+
+    /* Input area where students type their note and pick a color */
+    .input-box {
+      background-color: #f4f4f4;
+      border: 3px solid #111111;
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 600px;
+      width: 100%;
+      margin-bottom: 30px;
+      box-shadow: 6px 6px 0px #111111;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* Text box for typing the note */
+    textarea {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1rem;
+      padding: 12px;
+      border: 2px solid #111111;
+      border-radius: 8px;
+      resize: vertical;
+      min-height: 80px;
+      width: 100%;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #000000;
+      background-color: #fffef0;
+    }
+
+    /* Row for color buttons and the Add button */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .color-picker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-picker span {
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    /* Buttons to pick note color */
+    .color-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid #111111;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .color-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Highlight the currently selected color button */
+    .color-btn.selected {
+      outline: 3px solid #111111;
+      outline-offset: 2px;
+      transform: scale(1.15);
+    }
+
+    .btn-yellow { background-color: #fff176; }
+    .btn-white  { background-color: #ffffff; }
+    .btn-grey   { background-color: #bdbdbd; }
+    .btn-black  { background-color: #212121; }
+
+    /* The Add button */
+    .add-btn {
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: bold;
+      font-size: 1rem;
+      background-color: #111111;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 24px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .add-btn:hover {
+      background-color: #333333;
+    }
+
+    .add-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Simple message box if the student clicks Add with no text */
+    .error-msg {
+      color: #b71c1c;
+      font-size: 0.9rem;
+      font-weight: bold;
+      display: none;
+    }
+
+    /* The Style Board area where notes appear in a line */
+    .board-container {
+      width: 100%;
+      max-width: 1100px;
+      border: 4px dashed #5d4037;
+      border-radius: 16px;
+      padding: 25px;
+      min-height: 300px;
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Flex row so notes line up nicely side-by-side and wrap cleanly */
+    .notes-line {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    /* Individual Sticky Note styling */
+    .sticky-note {
+      width: 220px;
+      min-height: 200px;
+      padding: 28px 16px 16px 16px;
+      border-radius: 4px;
+      box-shadow: 4px 6px 10px rgba(0, 0, 0, 0.25);
+      position: relative;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      font-size: 1rem;
+      line-height: 1.4;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .sticky-note:hover {
+      transform: scale(1.03);
+    }
+
+    /* Little red push-pin look at the top of each note */
+    .sticky-note::before {
+      content: '';
+      width: 14px;
+      height: 14px;
+      background-color: #d32f2f;
+      border: 2px solid #111111;
+      border-radius: 50%;
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Erase button in the top-right corner of each sticky note */
+    .erase-btn {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      background: transparent;
+      border: none;
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      color: inherit;
+      opacity: 0.6;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .erase-btn:hover {
+      opacity: 1;
+      background-color: rgba(128, 128, 128, 0.2);
+    }
+
+    /* Note color themes */
+    .note-yellow {
+      background-color: #fff176;
+      color: #111111;
+    }
+
+    .note-white {
+      background-color: #ffffff;
+      color: #111111;
+    }
+
+    .note-grey {
+      background-color: #bdbdbd;
+      color: #111111;
+    }
+
+    .note-black {
+      background-color: #212121;
+      color: #ffffff; /* White typewriter text so it is easy to read on black */
+    }
+
+    /* Simple Login / Sign Up Box */
+    .auth-box {
+      background-color: #f4f4f4;
+      border: 3px solid #111111;
+      border-radius: 12px;
+      padding: 16px 20px;
+      max-width: 600px;
+      width: 100%;
+      margin-bottom: 24px;
+      box-shadow: 6px 6px 0px #111111;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .auth-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .auth-box input {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.95rem;
+      padding: 8px 10px;
+      border: 2px solid #111111;
+      border-radius: 8px;
+      flex: 1;
+      min-width: 130px;
+    }
+
+    .auth-btn {
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: bold;
+      font-size: 0.95rem;
+      background-color: #111111;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      cursor: pointer;
+    }
+
+    .auth-btn.secondary {
+      background-color: #ffffff;
+      color: #111111;
+      border: 2px solid #111111;
+    }
+
+    .auth-msg {
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #b71c1c;
+    }
+
+    .auth-msg.success {
+      color: #1b5e20;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header>
+    <h1>Writing family</h1>
+    <p>come write with us</p>
+  </header>
+
+  <!-- Sign Up / Log In / Log Out Box -->
+  <section class="auth-box">
+    <div id="authForm" class="auth-row">
+      <input type="text" id="usernameInput" placeholder="Username">
+      <input type="password" id="pinInput" placeholder="4-digit PIN" maxlength="4">
+      <button type="button" id="signUpBtn" class="auth-btn">Sign Up</button>
+      <button type="button" id="logInBtn" class="auth-btn secondary">Log In</button>
+    </div>
+
+    <div id="loggedInBar" class="auth-row hidden" style="justify-content: space-between;">
+      <span id="welcomeUser" style="font-weight: bold;"></span>
+      <button type="button" id="logOutBtn" class="auth-btn secondary">Log Out</button>
+    </div>
+
+    <div id="authMsg" class="auth-msg"></div>
+  </section>
+
+  <!-- Note Input Box -->
+  <section class="input-box">
+    <textarea id="noteInput" placeholder="Type your student note here..."></textarea>
+    <div id="errorMsg" class="error-msg">Please type a note before clicking Add!</div>
+
+    <div class="controls">
+      <!-- Color Choice Buttons -->
+      <div class="color-picker">
+        <span>Color:</span>
+        <button type="button" class="color-btn btn-yellow selected" data-color="note-yellow" title="Yellow"></button>
+        <button type="button" class="color-btn btn-white" data-color="note-white" title="White"></button>
+        <button type="button" class="color-btn btn-grey" data-color="note-grey" title="Grey"></button>
+        <button type="button" class="color-btn btn-black" data-color="note-black" title="Black"></button>
+      </div>
+
+      <!-- Add Button -->
+      <button type="button" id="addBtn" class="add-btn">Add</button>
+    </div>
+  </section>
+
+  <!-- Style Board where notes appear in a line -->
+  <main class="board-container">
+    <div id="notesLine" class="notes-line"></div>
+  </main>
+
+  <script>
+    // Keep track of which note color is currently picked (starts with yellow)
+    let selectedColor = 'note-yellow';
+
+    // Track the logged-in user and their notes list
+    let currentUser = null;
+    let userNotes = [];
+
+    // Grab the HTML elements we need to work with
+    const noteInput = document.getElementById('noteInput');
+    const addBtn = document.getElementById('addBtn');
+    const notesLine = document.getElementById('notesLine');
+    const errorMsg = document.getElementById('errorMsg');
+    const colorButtons = document.querySelectorAll('.color-btn');
+
+    // Grab the login/signup elements
+    const usernameInput = document.getElementById('usernameInput');
+    const pinInput = document.getElementById('pinInput');
+    const signUpBtn = document.getElementById('signUpBtn');
+    const logInBtn = document.getElementById('logInBtn');
+    const logOutBtn = document.getElementById('logOutBtn');
+    const authForm = document.getElementById('authForm');
+    const loggedInBar = document.getElementById('loggedInBar');
+    const welcomeUser = document.getElementById('welcomeUser');
+    const authMsg = document.getElementById('authMsg');
+
+    // Helper: show a small message in the auth box
+    function showAuthMsg(text, isSuccess) {
+      authMsg.textContent = text;
+      if (isSuccess) {
+        authMsg.classList.add('success');
+      } else {
+        authMsg.classList.remove('success');
+      }
+    }
+
+    // Helper: save the current user's notes under their own localStorage key
+    function saveCurrentUserNotes() {
+      if (!currentUser) return;
+      const key = 'writing_family_notes_' + currentUser;
+      localStorage.setItem(key, JSON.stringify(userNotes));
+    }
+
+    // Helper: draw one sticky note on the board
+    function createNoteElement(noteObj, index) {
+      const noteDiv = document.createElement('div');
+      noteDiv.classList.add('sticky-note', noteObj.color);
+
+      const textSpan = document.createElement('span');
+      textSpan.textContent = noteObj.text;
+      noteDiv.appendChild(textSpan);
+
+      const eraseBtn = document.createElement('button');
+      eraseBtn.type = 'button';
+      eraseBtn.classList.add('erase-btn');
+      eraseBtn.textContent = 'X';
+      eraseBtn.title = 'Erase note';
+
+      eraseBtn.addEventListener('click', function() {
+        userNotes.splice(index, 1);
+        saveCurrentUserNotes();
+        renderNotes();
+      });
+
+      noteDiv.appendChild(eraseBtn);
+      notesLine.appendChild(noteDiv);
+    }
+
+    // Helper: clear and redraw all notes for the logged-in user
+    function renderNotes() {
+      notesLine.innerHTML = '';
+      userNotes.forEach(function(noteObj, index) {
+        createNoteElement(noteObj, index);
+      });
+    }
+
+    // Helper: switch the UI to logged-in mode
+    function enterAccount(username) {
+      currentUser = username;
+      const key = 'writing_family_notes_' + username;
+      const saved = localStorage.getItem(key);
+      userNotes = saved ? JSON.parse(saved) : [];
+
+      authForm.classList.add('hidden');
+      loggedInBar.classList.remove('hidden');
+      welcomeUser.textContent = 'Logged in as: ' + username;
+      renderNotes();
+    }
+
+    // Sign Up button: save a new username + 4-digit PIN
+    signUpBtn.addEventListener('click', function() {
+      const username = usernameInput.value.trim();
+      const pin = pinInput.value.trim();
+
+      if (username === '' || pin.length !== 4) {
+        showAuthMsg('Enter a username and a 4-digit PIN.', false);
+        return;
+      }
+
+      const accountKey = 'writing_family_user_' + username;
+      if (localStorage.getItem(accountKey) !== null) {
+        showAuthMsg('That username is already taken. Try Log In!', false);
+        return;
+      }
+
+      localStorage.setItem(accountKey, pin);
+      showAuthMsg('Account created! You are logged in.', true);
+      enterAccount(username);
+    });
+
+    // Log In button: check username and 4-digit PIN
+    logInBtn.addEventListener('click', function() {
+      const username = usernameInput.value.trim();
+      const pin = pinInput.value.trim();
+
+      if (username === '' || pin.length !== 4) {
+        showAuthMsg('Enter your username and 4-digit PIN.', false);
+        return;
+      }
+
+      const accountKey = 'writing_family_user_' + username;
+      const savedPin = localStorage.getItem(accountKey);
+
+      if (savedPin === null) {
+        showAuthMsg('Username not found. Click Sign Up first!', false);
+        return;
+      }
+
+      if (savedPin !== pin) {
+        showAuthMsg('Wrong PIN. Please try again.', false);
+        return;
+      }
+
+      showAuthMsg('Welcome back, ' + username + '!', true);
+      enterAccount(username);
+    });
+
+    // Log Out button: clear the board view and show login form again
+    logOutBtn.addEventListener('click', function() {
+      currentUser = null;
+      userNotes = [];
+      notesLine.innerHTML = '';
+      usernameInput.value = '';
+      pinInput.value = '';
+      authForm.classList.remove('hidden');
+      loggedInBar.classList.add('hidden');
+      showAuthMsg('You logged out.', true);
+    });
+
+    // Let students click a color button to pick their sticky note color
+    colorButtons.forEach(function(button) {
+      button.addEventListener('click', function() {
+        // Remove the 'selected' ring from all buttons
+        colorButtons.forEach(function(btn) {
+          btn.classList.remove('selected');
+        });
+        // Add the 'selected' ring to the clicked button
+        button.classList.add('selected');
+        // Save the chosen color class
+        selectedColor = button.getAttribute('data-color');
+      });
+    });
+
+    // Function to create and add a new sticky note to the board
+    function addNote() {
+      const text = noteInput.value.trim();
+
+      // Check if the text box is empty
+      if (text === '') {
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      // Hide error message if there is text
+      errorMsg.style.display = 'none';
+
+      // Save the note object into our list
+      const newNote = {
+        text: text,
+        color: selectedColor
+      };
+      userNotes.push(newNote);
+      saveCurrentUserNotes();
+
+      // Redraw the notes board
+      renderNotes();
+
+      // Clear the typing box so the student can write another note
+      noteInput.value = '';
+      noteInput.focus();
+    }
+
+    // Run addNote when the student clicks the Add button
+    addBtn.addEventListener('click', addNote);
+  </script>
+
+</body>
+</html>
